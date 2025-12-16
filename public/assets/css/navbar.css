@@ -174,3 +174,205 @@
   /* Padding Vertikal (0.3rem) harus sama */
   padding: 0.3rem 5rem; /* Padding Horizontal bisa berbeda, tetapi Vertikal harus sama */
 }
+
+/* ========================= */
+/* Clean header layout rules */
+/* ========================= */
+
+.navbar {
+  /* override rules from main.css that cause clipping */
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center container horizontally */
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+
+  /* let height adapt to content to avoid clipping */
+  height: auto !important;
+  min-height: 64px;
+  padding: 0.5rem 0; /* vertical padding only - container controls horizontal */
+}
+
+/* Ensure nothing inside navbar is clipped */
+.navbar,
+.navbar * {
+  overflow: visible !important;
+}
+
+/* Slight extra space so logo never touches top edge on small screens */
+.navbar { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+.navbar-container {
+  width: 100%;
+  max-width: 1200px; /* keep content constrained */
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* logo | centered menu | hamburger */
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem; /* comfortable side padding */
+  box-sizing: border-box;
+}
+
+.navbar-brand a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Brand text next to logo */
+.brand-text {
+  color: #20307a; /* same blue used for menu links */
+  font-weight: 600;
+  font-size: 16px;
+  margin-left: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: 20px;
+}
+
+/* Make brand container align items horizontally and keep gap */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Override absolute positioning from main.css to keep grid layout stable */
+.navbar-brand,
+.hamburger-toggle {
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+.logo-img {
+  height: 48px;
+  width: auto;
+  display: block;
+  margin: 0; /* remove negative margin so it's vertically centered */
+  object-fit: contain;
+  margin-left: 10px;
+}
+
+.navbar-links {
+  justify-self: center; /* center the links column horizontally */
+}
+
+.navbar-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.navbar-links ul li {
+  display: inline-block;
+}
+
+.navbar-links a {
+  color: #20307a;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0;
+}
+
+.navbar .hamburger-toggle {
+  display: none; /* hidden on desktop by default */
+  justify-self: end; /* place at the right column */
+}
+
+/* Dropdown styling adjustments (desktop) */
+.dropdown {
+  position: relative;
+}
+
+.dropdown summary {
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #20307a;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(12,34,63,0.12);
+  border-radius: 6px;
+  min-width: 220px;
+  padding: 0.5rem 0;
+  display: none;
+  z-index: 1001;
+}
+
+.dropdown[open] .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  padding: 0;
+}
+
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 1rem;
+  color: #222;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .navbar-container { max-width: 960px; }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 0;
+  }
+
+  .navbar-container {
+    padding: 0 12px;
+  }
+
+  .navbar-links {
+    position: fixed;
+    inset: 0 0 auto 0;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: #0f2b70;
+    transform: translateY(-100%);
+    transition: transform 0.25s ease;
+    z-index: 999;
+  }
+
+  .navbar-links.active {
+    transform: translateY(0);
+  }
+
+  .navbar-links ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navbar-links a { color: #fff; }
+
+  .hamburger-toggle { display: inline-flex; background: none; border: none; }
+  .hamburger-toggle i { color: #20307a; font-size: 28px; }
+
+  /* Hide brand text on very small screens to save space */
+  .brand-text { display: none; }
+}

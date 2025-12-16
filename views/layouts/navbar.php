@@ -1,15 +1,14 @@
-<nav class="navbar">
-    <div class="navbar-brand">
-        <a href="/">
-            <img src="<?php echo BASE_URL; ?>assets/images/logo-3.png" alt="INLET Logo" class="logo-img">
-         </a>
-    </div>
+<nav class="navbar" role="navigation">
+    <div class="container navbar-container">
+        <div class="navbar-brand">
+            <a href="/" aria-label="INLET Home">
+                <img src="<?php echo BASE_URL; ?>assets/images/logo-3.png" alt="INLET Logo" class="logo-img">
+                <span class="brand-text">Information &amp; Learning Technology Lab</span>
+            </a>
+        </div>
 
-    <button class="hamburger-toggle" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="material-icons-outlined">menu</i> </button>
-    
-    <div class="navbar-links" id="menu-links">
-        <ul>
+        <div class="navbar-links" id="menu-links">
+            <ul>
             <li><a href="/">Home</a></li> 
             
             <li>
@@ -45,6 +44,11 @@
                     </ul>
                 </details>
             </li>
-        </ul>
+            </ul>
+        </div>
+
+        <button class="hamburger-toggle" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="material-icons-outlined">menu</i>
+        </button>
     </div>
 </nav>
