@@ -55,6 +55,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Ensure body has top padding equal to navbar height so content doesn't overlap
+function adjustBodyPaddingForNavbar() {
+  const nav = document.querySelector('.navbar');
+  if (!nav) return;
+  const h = nav.offsetHeight;
+  document.body.style.paddingTop = h + 'px';
+}
+
+window.addEventListener('load', adjustBodyPaddingForNavbar);
+window.addEventListener('resize', adjustBodyPaddingForNavbar);
+document.addEventListener('DOMContentLoaded', adjustBodyPaddingForNavbar);
+
 // Dapatkan semua tautan di dalam menu navigasi
 const navLinks = document.querySelectorAll("#menu-links a");
 

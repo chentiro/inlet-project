@@ -3,7 +3,8 @@
 
 // WAJIB: Define Project Root Global dan load .env
 define('ROOT_PATH', dirname(__DIR__) . '/'); 
-define('BASE_URL', 'http://inlet-project.test/'); // Sesuaikan
+define('BASE_URL', 'http://localhost/inlet-project/public/');
+ // Sesuaikan
 require_once ROOT_PATH . 'app/core/Env.php';
 loadEnv(ROOT_PATH . '.env'); 
 
@@ -13,6 +14,18 @@ $url = $_SERVER['REQUEST_URI'];
 $url = trim(parse_url($url, PHP_URL_PATH), '/'); 
 
 $segments = explode('/', $url);
+
+$url = trim(parse_url($url, PHP_URL_PATH), '/'); 
+$segments = explode('/', $url);
+
+// FIX: Buang segmen folder project dan folder public
+if (isset($segments[0]) && $segments[0] === 'inlet-project') {
+    array_shift($segments); // hapus 'inlet-project'
+}
+if (isset($segments[0]) && $segments[0] === 'public') {
+    array_shift($segments); // hapus 'public'
+}
+
 
 // --- INISIALISASI VARIABEL ROUTING ---
 $defaultControllerName = 'Home';

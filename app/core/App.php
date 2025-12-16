@@ -7,6 +7,10 @@ class App {
 
     public function __construct() {
         $url = $this->parseURL();
+        if (isset($url[0]) && strtolower($url[0]) === 'inlet-project') {
+    unset($url[0]);
+    $url = array_values($url);
+}
 
         // 1. Cek Controller
         // Kita cek apakah URL index ke-0 ada isinya?
